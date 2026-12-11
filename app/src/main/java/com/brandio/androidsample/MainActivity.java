@@ -11,7 +11,6 @@ import static com.brandio.androidsample.DIOAdConfig.INTERSCROLLER_DISPLAY_ID;
 import static com.brandio.androidsample.DIOAdConfig.INTERSCROLLER_VIDEO_ID;
 import static com.brandio.androidsample.DIOAdConfig.INTERSTITIAL_DISPLAY_ID;
 import static com.brandio.androidsample.DIOAdConfig.INTERSTITIAL_VIDEO_ID;
-import static com.brandio.androidsample.DIOAdConfig.MEDIUM_RECTANGLE_ID;
 import static com.brandio.androidsample.DIOAdConfig.NATIVE_ID;
 
 import android.app.Activity;
@@ -62,7 +61,6 @@ public class MainActivity extends AppCompatActivity {
             new PlacementListItem(INFEED_VIDEO_ID, AdUnitType.INFEED, "Infeed Video"),
             new PlacementListItem(INFEED_DISPLAY_ID, AdUnitType.INFEED, "Infeed Display"),
             new PlacementListItem(BANNER_ID, AdUnitType.BANNER, "Banner"),
-            new PlacementListItem(MEDIUM_RECTANGLE_ID, AdUnitType.MEDIUMRECTANGLE, "Medium Rectangle"),
             new PlacementListItem(INTERSCROLLER_VIDEO_ID, AdUnitType.INTERSCROLLER, "Interscroller Video"),
             new PlacementListItem(INTERSCROLLER_DISPLAY_ID, AdUnitType.INTERSCROLLER, "Interscroller Display"),
             new PlacementListItem(INTERSCROLLER_DISPLAY_ID, AdUnitType.INTERSCROLLER, "Interscroller (ViewPager)"),
@@ -160,9 +158,8 @@ public class MainActivity extends AppCompatActivity {
                         break;
                     }
 
-                    case BANNER:
-                    case MEDIUMRECTANGLE: {
-                        Intent intent = new Intent(MainActivity.this, BannerAndMediumRectangleActivity.class);
+                    case BANNER: {
+                        Intent intent = new Intent(MainActivity.this, BannerActivity.class);
                         intent.putExtra(PLACEMENT_ID, data[position].id);
                         startActivity(intent);
                         break;

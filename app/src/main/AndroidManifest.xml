@@ -16,7 +16,7 @@
             android:name=".ViewPagerActivity"
             android:exported="false" />
         <activity
-            android:name=".BannerAndMediumRectangleActivity"
+            android:name=".BannerActivity"
             android:theme="@style/AppTheme.DefaultTheme" />
         <activity
             android:name=".FeedActivity"

@@ -18,12 +18,10 @@ import com.brandio.ads.ads.Ad;
 import com.brandio.ads.ads.AdUnitType;
 import com.brandio.ads.containers.BannerContainer;
 import com.brandio.ads.containers.InlineContainer;
-import com.brandio.ads.containers.MediumRectangleContainer;
 import com.brandio.ads.exceptions.DIOError;
 import com.brandio.ads.listeners.AdEventListener;
 import com.brandio.ads.listeners.AdRequestListener;
 import com.brandio.ads.placements.BannerPlacement;
-import com.brandio.ads.placements.MediumRectanglePlacement;
 import com.brandio.ads.placements.Placement;
 import com.brandio.ads.request.AdRequest;
 import com.brandio.androidsample.tools.DIOAdRequestHelper;
@@ -31,9 +29,9 @@ import com.brandio.androidsample.tools.DIOAdViewBinder;
 
 import java.util.ArrayDeque;
 
-public class BannerAndMediumRectangleActivity extends AppCompatActivity {
+public class BannerActivity extends AppCompatActivity {
 
-    private static final String TAG = "BannerAndMRectActivity";
+    private static final String TAG = "BannerActivity";
     private RelativeLayout reservedForAd;
     private Button loadNewAd;
     private Button showAdFromQueue;
@@ -44,11 +42,11 @@ public class BannerAndMediumRectangleActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_banner_and_medium_rectangle);
+        setContentView(R.layout.activity_banner);
         Toolbar toolbar = findViewById(R.id.toolbar_banner);
         setSupportActionBar(toolbar);
         TextView toolbarTitle = findViewById(R.id.toolbar_title_banner);
-        toolbarTitle.setText("Banner/Medium Rectangle");
+        toolbarTitle.setText("Banner");
 
         reservedForAd = findViewById(R.id.reserved_for_ad);
         loadNewAd = findViewById(R.id.load_new_ad);
@@ -61,7 +59,7 @@ public class BannerAndMediumRectangleActivity extends AppCompatActivity {
             setupButtons();
         } catch (Exception e) {
             e.printStackTrace();
-            Toast.makeText(BannerAndMediumRectangleActivity.this,
+            Toast.makeText(BannerActivity.this,
                     "DioSdkException: " + e.getMessage(),
                     Toast.LENGTH_SHORT).show();
         }
@@ -103,21 +101,21 @@ public class BannerAndMediumRectangleActivity extends AppCompatActivity {
 
                     receivedAds.addLast(ad);
 
-                    Toast.makeText(BannerAndMediumRectangleActivity.this,
+                    Toast.makeText(BannerActivity.this,
                             "Preloaded ads in queue = " + receivedAds.size(),
                             Toast.LENGTH_SHORT).show();
                 }
 
                 @Override
                 public void onNoAds(DIOError error) {
-                    Toast.makeText(BannerAndMediumRectangleActivity.this,
+                    Toast.makeText(BannerActivity.this,
                             "No ads",
                             Toast.LENGTH_SHORT).show();
                 }
 
                 @Override
                 public void onFailedToLoad(DIOError dioError) {
-                    Toast.makeText(BannerAndMediumRectangleActivity.this,
+                    Toast.makeText(BannerActivity.this,
                             "Failed to load ad ",
                             Toast.LENGTH_SHORT).show();
                 }
@@ -132,13 +130,13 @@ public class BannerAndMediumRectangleActivity extends AppCompatActivity {
                 displayedAd.close();
             }
             displayedAd = receivedAds.poll();
-            View adView = DIOAdViewBinder.getAdView(displayedAd, BannerAndMediumRectangleActivity.this);
+            View adView = DIOAdViewBinder.getAdView(displayedAd, BannerActivity.this);
             if (adView != null) {
                 reservedForAd.addView(adView);
                 reservedForAd.setVisibility(View.VISIBLE);
             } else {
                 reservedForAd.setVisibility(View.GONE);
-                Toast.makeText(BannerAndMediumRectangleActivity.this,
+                Toast.makeText(BannerActivity.this,
                         "Load ad first",
                         Toast.LENGTH_SHORT).show();
             }

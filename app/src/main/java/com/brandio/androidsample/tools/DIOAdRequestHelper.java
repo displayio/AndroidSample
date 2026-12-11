@@ -5,7 +5,6 @@ import com.brandio.ads.request.AdRequest;
 import com.brandio.ads.request.AppContentData;
 import com.brandio.ads.request.CompliantState;
 import com.brandio.ads.request.Gender;
-import com.brandio.ads.request.MediationPlatform;
 
 import org.json.JSONObject;
 
@@ -81,7 +80,6 @@ public class DIOAdRequestHelper {
                 .setTmax(0) // Maximum response time in ms
 
                 // Compliance
-                .setMediationPlatform(MediationPlatform.NONE)
                 .setChildCompliant(CompliantState.YES) // COPPA compliance
 
                 // Content metadata

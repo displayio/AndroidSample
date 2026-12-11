@@ -20,12 +20,10 @@ import com.brandio.ads.containers.BannerContainer;
 import com.brandio.ads.containers.InfeedContainer;
 import com.brandio.ads.containers.InlineContainer;
 import com.brandio.ads.containers.InterscrollerContainer;
-import com.brandio.ads.containers.MediumRectangleContainer;
 import com.brandio.ads.exceptions.DioSdkException;
 import com.brandio.ads.placements.BannerPlacement;
 import com.brandio.ads.placements.InfeedPlacement;
 import com.brandio.ads.placements.InterscrollerPlacement;
-import com.brandio.ads.placements.MediumRectanglePlacement;
 import com.brandio.ads.placements.Placement;
 import com.brandio.androidsample.R;
 
@@ -58,12 +56,6 @@ public class DIOAdViewBinder {
                 BannerPlacement bannerPlacement = (BannerPlacement) placement;
                 BannerContainer bannerContainer = bannerPlacement.getContainer(ad.getRequestId());
                 bannerContainer.bindTo(holder);
-                break;
-            }
-            case MEDIUMRECTANGLE: {
-                MediumRectanglePlacement mediumRectanglePlacement = (MediumRectanglePlacement) placement;
-                MediumRectangleContainer mediumRectangleContainer = mediumRectanglePlacement.getContainer(ad.getRequestId());
-                mediumRectangleContainer.bindTo(holder);
                 break;
             }
             case INFEED: {

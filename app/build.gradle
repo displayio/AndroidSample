@@ -11,7 +11,7 @@ android {
     defaultConfig {
         applicationId "com.brandio.androidsample"
         multiDexEnabled true
-        minSdkVersion 23
+        minSdkVersion 24
         targetSdkVersion 36
         versionCode 1
         versionName "1.0"
@@ -73,7 +73,7 @@ dependencies {
     implementation "androidx.multidex:multidex:2.0.1"
 
     //add dependency to DIO SDK
-    implementation 'com.brandio.ads:sdk:5.8.2'
+    implementation 'com.brandio.ads:sdk:5.8.3'
 //    implementation 'beta.brandio.ads:sdk:5.7.41'
 
     androidTestImplementation platform('androidx.compose:compose-bom:2024.04.01')
