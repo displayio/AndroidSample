@@ -69,8 +69,8 @@ public class ViewPagerActivity extends AppCompatActivity {
     }
 
     private void loadAd(int num) {
-//        final AdRequest adRequest = placement.newAdRequest(); // use default ad request
-        final AdRequest adRequest = DIOAdRequestHelper.createAndPopulateAdRequest(placement); // use customised ad request
+        // To send a default request, use placement.newAdRequest() instead
+        final AdRequest adRequest = DIOAdRequestHelper.createAndPopulateAdRequest(placement);
         adRequest.setAdRequestListener(new AdRequestListener() {
             @Override
             public void onAdReceived(Ad ad) {
@@ -154,9 +154,9 @@ public class ViewPagerActivity extends AppCompatActivity {
         });
     }
 
-    //just a mock bid response to demonstrate how to render oRTB ads on DIO SDK
+    // Sample bid response that shows how to render an oRTB ad with the SDK
     private String getSampleOrtbResponse() {
-        //Randomise id. Having unique id is essential to avoid collisions between different ads
+        // The id must be unique, otherwise different ads collide
         String rnd = String.valueOf((int) (Math.random() * 10000));
 
         return "{\n" +

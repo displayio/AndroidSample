@@ -14,19 +14,11 @@ import java.util.Arrays;
 public class DIOAdRequestHelper {
 
     /**
-     * ============================================================================
-     * EXAMPLE CODE - DO NOT COPY AS-IS!
-     * ============================================================================
-     * This method demonstrates how to create and populate AdRequest.
-     * All values below are PLACEHOLDERS - replace them with your actual data.
-     *
-     * NOTE: All fields are OPTIONAL. Only set the values you actually have.
-     * If you don't have data for a field - simply remove that line from the builder.
-     * ============================================================================
+     * Shows how to create and populate an ad request.
+     * All fields are optional and all values below are placeholders:
+     * set only the fields you have real data for and remove the rest.
      */
     public static AdRequest createAndPopulateAdRequest(Placement placement) {
-
-        // ⚠️ REPLACE: Content Producer data with your actual values
         AppContentData.ContentProducer contentProducer = new AppContentData.ContentProducer();
         contentProducer.setId("<YOUR_PRODUCER_ID>");
         contentProducer.setName("<YOUR_PRODUCER_NAME>");
@@ -34,21 +26,18 @@ public class DIOAdRequestHelper {
         contentProducer.setCat(new ArrayList<>(Arrays.asList("<YOUR_PRODUCER_CAT_1>", "<YOUR_PRODUCER_CAT_2>")));
         contentProducer.setExt(new JSONObject());
 
-        // ⚠️ REPLACE: Segment data with your actual values
         AppContentData.Segment segment = new AppContentData.Segment(
                 "<YOUR_SEGMENT_ID>",
                 "<YOUR_SEGMENT_NAME>",
                 "<YOUR_SEGMENT_VALUE>",
                 null);
 
-        // ⚠️ REPLACE: App Content data with your actual values
         AppContentData.Data appContentData = new AppContentData.Data();
         appContentData.setId("<YOUR_DATA_ID>");
         appContentData.setName("<YOUR_DATA_NAME>");
         appContentData.setSegment(new ArrayList<>(Arrays.asList(segment)));
         appContentData.setExt(new JSONObject());
 
-        // ⚠️ REPLACE ALL VALUES BELOW with your actual data
         AdRequest adRequest = placement.newAdRequestBuilder()
                 // User identification
                 .setUserId("<YOUR_USER_ID>")
@@ -80,7 +69,7 @@ public class DIOAdRequestHelper {
                 .setTmax(0) // Maximum response time in ms
 
                 // Compliance
-                .setChildCompliant(CompliantState.YES) // COPPA compliance
+                .setChildCompliant(CompliantState.YES) // COPPA: YES only if your app is directed to children
 
                 // Content metadata
                 .setContentId("<YOUR_CONTENT_ID>")

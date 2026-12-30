@@ -72,8 +72,8 @@ public class InterstitialActivity extends AppCompatActivity {
             return;
         }
 
-//                final AdRequest adRequest = placement.newAdRequest(); // use default ad request
-        final AdRequest adRequest = DIOAdRequestHelper.createAndPopulateAdRequest(placement); // use customised ad request
+        // To send a default request, use placement.newAdRequest() instead
+        final AdRequest adRequest = DIOAdRequestHelper.createAndPopulateAdRequest(placement);
         adRequest.setAdRequestListener(new AdRequestListener() {
 
             @Override

@@ -39,7 +39,8 @@ public class RecyclerViewAdapter extends RecyclerView.Adapter<RecyclerView.ViewH
             viewGroup = (ViewGroup) LayoutInflater.from(parent.getContext()).inflate(R.layout.infeed_list_item, parent, false);
         }
 
-        if (isViewPager) {  // need because ViewPager require match_parent sizes
+        // ViewPager2 requires match_parent pages
+        if (isViewPager) {
             viewGroup.setLayoutParams(new ViewGroup.LayoutParams(RecyclerView.LayoutParams.MATCH_PARENT, RecyclerView.LayoutParams.MATCH_PARENT));
         }
         return new ViewHolder(viewGroup);

@@ -43,7 +43,7 @@ public class DIOAdViewBinder {
             return holder;
         }
 
-        // native ad builds its own view: no InlineContainer / Placement container involved
+        // A native ad is rendered into your own layout, without a placement container
         if (placement.getType() == AdUnitType.NATIVE) {
             return ad instanceof NativeAdInterface
                     ? buildNativeAdView((NativeAdInterface) ad, context)
@@ -98,7 +98,7 @@ public class DIOAdViewBinder {
         price.setText(textOrEmpty(nativeAd.getPrice()));
         cta.setText(textOrEmpty(nativeAd.getCallToAction()));
 
-        // privacy (AdChoices) icon is handled by the app, not by the SDK
+        // The privacy (AdChoices) link is shown by the app, not by the SDK
         String privacyUrl = nativeAd.getPrivacy();
         boolean privacyClickable = isHttpUrl(privacyUrl);
         privacy.setVisibility(privacyClickable ? View.VISIBLE : View.GONE);

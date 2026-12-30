@@ -91,7 +91,7 @@ public class MainActivity extends AppCompatActivity {
         btnInitialize.setOnClickListener(v -> {
             showLoader();
 
-            //call init method with your app id at the beginning of your app
+            // Call init() with your app ID when your app starts
             ctrl.init(MainActivity.this, APP_ID, new SdkInitListener() {
                 @Override
                 public void onInit() {
@@ -165,7 +165,6 @@ public class MainActivity extends AppCompatActivity {
                         break;
                     }
 
-                    // in-game audio card is bound right into this screen, on top of the list
                     case INGAMEAUDIO: {
                         loadInGameAudioAd(data[position].id);
                         break;
@@ -187,14 +186,13 @@ public class MainActivity extends AppCompatActivity {
             Toast.makeText(this, "DioSdkException: " + e.getMessage(), Toast.LENGTH_SHORT).show();
             return;
         }
-//        placement.setCustomWidth(200); // uncomment to test a custom card size
 
-        // only one card at a time: close() also removes the card view from the hierarchy
+        // Show one card at a time: close() also removes the card view from the hierarchy
         if (inGameAudioAd != null) {
             inGameAudioAd.close();
         }
 
-//        final AdRequest adRequest = placement.newAdRequest(); // use default ad request
+        // To send a default request, use placement.newAdRequest() instead
         final AdRequest adRequest = DIOAdRequestHelper.createAndPopulateAdRequest(placement);
         adRequest.setAdRequestListener(new AdRequestListener() {
             @Override
@@ -230,7 +228,6 @@ public class MainActivity extends AppCompatActivity {
 
                 inGameAudioAd = ad;
 
-                // top right corner of the screen, over the placement list
                 ConstraintLayout root = findViewById(R.id.main_root);
                 ConstraintLayout.LayoutParams params = new ConstraintLayout.LayoutParams(
                         ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);

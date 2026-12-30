@@ -1,4 +1,3 @@
-// Top-level build file where you can add configuration options common to all sub-projects/modules.
 buildscript {
 
     ext {
@@ -22,7 +21,7 @@ allprojects {
     repositories {
         google()
         mavenCentral()
-        //add dependency to DIO maven repository
+        // Display.io Maven repository
         maven { url "https://maven.display.io/" }
     }
 }

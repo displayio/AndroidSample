@@ -13,12 +13,12 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.lazy.LazyItemScope
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import com.brandio.ads.Controller
@@ -48,13 +48,9 @@ class ComposeFeedActivity : ComponentActivity() {
                 Scaffold(
                     modifier = Modifier.fillMaxSize(),
                     content = { innerPadding ->
-                        val topOffsetPx = with(LocalDensity.current) {
-                            innerPadding.calculateTopPadding().toPx()
-                        }
                         ItemList(
                             items = receivedAds,
-                            modifier = Modifier.padding(innerPadding),
-                            topOffset = topOffsetPx
+                            modifier = Modifier.padding(innerPadding)
                         )
                     }
                 )
@@ -135,21 +131,12 @@ class ComposeFeedActivity : ComponentActivity() {
 }
 
 @Composable
-fun ItemList(items: List<Ad?>, modifier: Modifier = Modifier, topOffset: Float = 0f) {
-    val listState = rememberLazyListState()
-    LazyColumn(
-        state = listState,
-        modifier = modifier
-    ) {
+fun ItemList(items: List<Ad?>, modifier: Modifier = Modifier) {
+    LazyColumn(modifier = modifier) {
         items(items.size) { index ->
             val ad = items[index]
             if (ad != null && isInterscrollerAd(ad)) {
-                InterscrollerComposable(
-                    placementId = ad.placementId,
-                    requestId = ad.requestId,
-                    listState = listState,
-                    topOffset = topOffset
-                )
+                InterscrollerItem(ad = ad)
             } else {
                 ListItem(ad = ad)
             }
@@ -166,6 +153,19 @@ private fun isInterscrollerAd(ad: Ad): Boolean {
     }
 }
 
+// The slot takes the full height of the list; the SDK pins the ad and passes scrolling through
+@Composable
+fun LazyItemScope.InterscrollerItem(ad: Ad) {
+    AndroidView(
+        modifier = Modifier
+            .fillMaxWidth()
+            .fillParentMaxHeight(),
+        factory = { context ->
+            DIOAdViewBinder.getAdView(ad, context) ?: View(context)
+        }
+    )
+}
+
 @Composable
 fun ListItem(ad: Ad?) {
     Row(
@@ -173,14 +173,15 @@ fun ListItem(ad: Ad?) {
             .fillMaxWidth()
             .padding(2.dp)
     ) {
-        AndroidView(
-            modifier = Modifier.weight(1f),
-            factory = { ctx ->
-                val adView: View? = DIOAdViewBinder.getAdView(ad, ctx)
-                adView ?: LayoutInflater.from(ctx).inflate(R.layout.infeed_list_item, null, false)
-
-            }
-        )
-
+        // Recreate the view when the ad arrives: AndroidView runs its factory only once
+        key(ad?.requestId) {
+            AndroidView(
+                modifier = Modifier.weight(1f),
+                factory = { ctx ->
+                    val adView: View? = DIOAdViewBinder.getAdView(ad, ctx)
+                    adView ?: LayoutInflater.from(ctx).inflate(R.layout.infeed_list_item, null, false)
+                }
+            )
+        }
     }
 }

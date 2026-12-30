@@ -67,9 +67,8 @@ public class BannerActivity extends AppCompatActivity {
 
     private void setupButtons() {
         loadNewAd.setOnClickListener(v -> {
-
-//                final AdRequest adRequest = placement.newAdRequest(); // use default ad request
-            final AdRequest adRequest = DIOAdRequestHelper.createAndPopulateAdRequest(placement); // use customised ad request
+            // To send a default request, use placement.newAdRequest() instead
+            final AdRequest adRequest = DIOAdRequestHelper.createAndPopulateAdRequest(placement);
             adRequest.setAdRequestListener(new AdRequestListener() {
 
                 @Override
@@ -143,7 +142,7 @@ public class BannerActivity extends AppCompatActivity {
         });
     }
 
-    //in case you do not need ads always call close on ad object to avoid memory leaks
+    // Always call close() on ads you no longer need to avoid memory leaks
     @Override
     protected void onDestroy() {
         super.onDestroy();

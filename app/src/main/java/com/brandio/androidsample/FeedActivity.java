@@ -64,8 +64,8 @@ public class FeedActivity extends AppCompatActivity {
     }
 
     private void loadAd(int num) {
-//        final AdRequest adRequest = placement.newAdRequest(); // use default ad request
-        final AdRequest adRequest = DIOAdRequestHelper.createAndPopulateAdRequest(placement); // use customised ad request
+        // To send a default request, use placement.newAdRequest() instead
+        final AdRequest adRequest = DIOAdRequestHelper.createAndPopulateAdRequest(placement);
         adRequest.setAdRequestListener(new AdRequestListener() {
             @Override
             public void onAdReceived(Ad ad) {
